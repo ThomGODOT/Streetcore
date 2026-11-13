@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bnlh1avq2ktmu"]
+
+[ext_resource type="Script" uid="uid://cpryo50c5u358" path="res://ASSETS/mobile_free_camera.gd" id="1_lv7qx"]
+
+[node name="Free cam" type="Camera3D" unique_id=222481282]
+script = ExtResource("1_lv7qx")

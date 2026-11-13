@@ -1,0 +1,16 @@
+<svg width="120" height="180" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="clutchGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#333333" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#111111" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+  <!-- Pedal Body -->
+  <rect x="15" y="15" width="90" height="150" rx="15" fill="url(#clutchGrad)" stroke="#FFAA00" stroke-width="4"/>
+  <!-- Clutch Disc Icon -->
+  <circle cx="60" cy="65" r="20" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <circle cx="60" cy="65" r="8" fill="#ffffff"/>
+  <!-- Grip lines -->
+  <rect x="35" y="110" width="50" height="10" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+  <rect x="35" y="130" width="50" height="10" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+</svg>

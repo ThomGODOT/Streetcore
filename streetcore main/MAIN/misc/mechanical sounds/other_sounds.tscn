@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dk6778u7alfvm"]
+
+[ext_resource type="AudioStream" uid="uid://bc04yqh46sehf" path="res://MAIN/misc/mechanical sounds/whine_low.ogg" id="1"]
+[ext_resource type="AudioStream" uid="uid://bp31enuke271s" path="res://MAIN/misc/mechanical sounds/blow.ogg" id="2"]
+[ext_resource type="AudioStream" uid="uid://cjye8dqjyudob" path="res://MAIN/misc/mechanical sounds/whine_high.ogg" id="3"]
+[ext_resource type="AudioStream" uid="uid://cjo62602lou1c" path="res://MAIN/misc/mechanical sounds/spool.ogg" id="4"]
+[ext_resource type="Script" uid="uid://0ql41v2j1ysg" path="res://MAIN/misc/mechanical sounds/other_sounds.gd" id="5"]
+[ext_resource type="AudioStream" uid="uid://dknq0s5ifqnau" path="res://MAIN/misc/mechanical sounds/backfire.ogg" id="6"]
+
+[node name="other_sounds" type="Node3D" unique_id=2091716925]
+script = ExtResource("5")
+
+[node name="scwhine" type="AudioStreamPlayer3D" parent="." unique_id=157132626]
+stream = ExtResource("3")
+volume_db = -80.0
+unit_size = 50.0
+area_mask = 512
+attenuation_filter_db = 0.0
+
+[node name="whistle" type="AudioStreamPlayer3D" parent="." unique_id=1009197415]
+stream = ExtResource("3")
+volume_db = -80.0
+unit_size = 50.0
+area_mask = 512
+attenuation_filter_db = 0.0
+
+[node name="blow" type="AudioStreamPlayer3D" parent="." unique_id=631641069]
+stream = ExtResource("2")
+volume_db = -80.0
+unit_size = 50.0
+area_mask = 512
+attenuation_filter_db = 0.0
+
+[node name="backfire" type="AudioStreamPlayer3D" parent="." unique_id=1001993124]
+stream = ExtResource("6")
+volume_db = -80.0
+unit_size = 50.0
+area_mask = 512
+attenuation_filter_db = 0.0
+
+[node name="spool" type="AudioStreamPlayer3D" parent="." unique_id=2129553627]
+stream = ExtResource("4")
+volume_db = -80.0
+unit_size = 50.0
+area_mask = 512
+attenuation_filter_db = 0.0
+
+[node name="whigh" type="AudioStreamPlayer3D" parent="." unique_id=1707797453]
+stream = ExtResource("3")
+volume_db = -80.0
+unit_size = 50.0
+area_mask = 512
+attenuation_filter_db = 0.0
+
+[node name="wlow" type="AudioStreamPlayer3D" parent="." unique_id=2094652254]
+stream = ExtResource("1")
+volume_db = -80.0
+unit_size = 50.0
+area_mask = 512
+attenuation_filter_db = 0.0

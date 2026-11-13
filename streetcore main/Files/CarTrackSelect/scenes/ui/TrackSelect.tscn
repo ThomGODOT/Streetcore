@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bp5eteu7owrqb"]
+
+[ext_resource type="Theme" uid="uid://bsb662oxarpxw" path="res://Files/Themes/mobile_theme.tres" id="2"]
+[ext_resource type="Script" uid="uid://cofcidhf56sk" path="res://Files/CarTrackSelect/scripts/track_select_modern.gd" id="2_ui4ki"]
+[ext_resource type="Script" uid="uid://onatrmbmc4cv" path="res://Files/CarTrackSelect/scripts/track_entry.gd" id="3_ui4ki"]
+
+[sub_resource type="Resource" id="Resource_ikiii"]
+script = ExtResource("3_ui4ki")
+id = "Track 1"
+display_name = "Race track"
+scene_path = "res://world.tscn"
+metadata/_custom_type_script = "uid://onatrmbmc4cv"
+
+[sub_resource type="Resource" id="Resource_n4y2n"]
+script = ExtResource("3_ui4ki")
+id = "Track 2"
+display_name = "Race track 2"
+scene_path = "res://track 2.tscn"
+metadata/_custom_type_script = "uid://onatrmbmc4cv"
+
+[sub_resource type="Resource" id="Resource_ui4ki"]
+script = ExtResource("3_ui4ki")
+id = "Track 3"
+display_name = "Test track"
+scene_path = "res://test_world.tscn"
+laps = 1
+metadata/_custom_type_script = "uid://onatrmbmc4cv"
+
+[sub_resource type="Resource" id="Resource_mj3em"]
+script = ExtResource("3_ui4ki")
+id = "Suziki Track"
+display_name = "Suziki"
+scene_path = "res://ASSETS/maps/suziki.tscn"
+laps = 1
+metadata/_custom_type_script = "uid://onatrmbmc4cv"
+
+[node name="TrackSelect" type="Control" unique_id=1743622305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("2_ui4ki")
+tracks = Array[ExtResource("3_ui4ki")]([SubResource("Resource_ikiii"), SubResource("Resource_n4y2n"), SubResource("Resource_ui4ki"), SubResource("Resource_mj3em")])

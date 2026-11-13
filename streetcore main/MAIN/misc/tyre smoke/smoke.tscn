@@ -1,0 +1,303 @@
+[gd_scene format=3 uid="uid://q8oxthp1fyj5"]
+
+[ext_resource type="Script" uid="uid://dldmegnfp1r5r" path="res://MAIN/misc/tyre smoke/tyre_smoke.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ctggu2i2uiplr" path="res://MAIN/misc/tyre smoke/smoke.png" id="2_081ma"]
+
+[sub_resource type="Shader" id="Shader_smoke"]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_disabled, unshaded;
+
+uniform sampler2D texture_albedo : source_color, hint_default_white;
+uniform vec3 smoke_color : source_color = vec3(0.88, 0.88, 0.9);
+uniform float opacity : hint_range(0.0, 1.0) = 0.45;
+
+void vertex() {
+	mat4 mat_world = mat4(normalize(INV_VIEW_MATRIX[0]) * length(MODEL_MATRIX[0]), normalize(INV_VIEW_MATRIX[1]) * length(MODEL_MATRIX[0]), normalize(INV_VIEW_MATRIX[2]) * length(MODEL_MATRIX[2]), MODEL_MATRIX[3]);
+	mat_world = mat_world * mat4(vec4(cos(INSTANCE_CUSTOM.x), -sin(INSTANCE_CUSTOM.x), 0.0, 0.0), vec4(sin(INSTANCE_CUSTOM.x), cos(INSTANCE_CUSTOM.x), 0.0, 0.0), vec4(0.0, 0.0, 1.0, 0.0), vec4(0.0, 0.0, 0.0, 1.0));
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat_world;
+}
+
+void fragment() {
+	// Colour comes from smoke_color, the texture only supplies the shape (alpha).
+	// The radial mask guarantees soft round puffs even if the texture alpha is hard-edged.
+	float tex_a = texture(texture_albedo, UV).a;
+	float mask = 1.0 - smoothstep(0.55, 1.0, length(UV * 2.0 - 1.0));
+	ALBEDO = smoke_color;
+	ALPHA = tex_a * mask * COLOR.a * opacity;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_smoke"]
+shader = SubResource("Shader_smoke")
+shader_parameter/texture_albedo = ExtResource("2_081ma")
+shader_parameter/smoke_color = Color(0.88, 0.88, 0.9, 1)
+shader_parameter/opacity = 0.45
+
+[sub_resource type="QuadMesh" id="QuadMesh_smoke"]
+material = SubResource("ShaderMaterial_smoke")
+size = Vector2(2, 2)
+
+[sub_resource type="Curve" id="11"]
+max_value = 1.5
+_data = [Vector2(0, 0.1), 0.0, 4.1, 0, 0, Vector2(1, 1.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="12"]
+offsets = PackedFloat32Array(0, 0.1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.0509804)
+
+[sub_resource type="Curve" id="13"]
+max_value = 2.5
+_data = [Vector2(0, 0.15), 0.0, 7.2, 0, 0, Vector2(1, 2.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="14"]
+max_value = 4.0
+_data = [Vector2(0, 0.2), 0.0, 11.9, 0, 0, Vector2(1, 4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="16"]
+_data = [Vector2(0, 0), 0.0, 2.8297, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="15"]
+offsets = PackedFloat32Array(0, 0.856187, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="smoke" type="Node3D"]
+script = ExtResource("1")
+
+[node name="ground" type="Node3D" parent="."]
+
+[node name="lvl1" type="CPUParticles3D" parent="ground"]
+emitting = false
+amount = 32
+lifetime = 6.0
+fixed_fps = 30
+cast_shadow = 0
+mesh = SubResource("QuadMesh_smoke")
+direction = Vector3(0, 0, -1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 20.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+damping_min = 5.0
+damping_max = 5.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_curve = SubResource("11")
+color = Color(1, 1, 1, 0.329412)
+color_ramp = SubResource("12")
+
+[node name="lvl2" type="CPUParticles3D" parent="ground"]
+emitting = false
+amount = 48
+lifetime = 6.0
+fixed_fps = 30
+cast_shadow = 0
+mesh = SubResource("QuadMesh_smoke")
+direction = Vector3(0, 0, -1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 20.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+damping_min = 5.0
+damping_max = 5.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_curve = SubResource("13")
+color = Color(1, 1, 1, 0.701961)
+color_ramp = SubResource("12")
+
+[node name="lvl3" type="CPUParticles3D" parent="ground"]
+emitting = false
+amount = 64
+lifetime = 6.0
+fixed_fps = 30
+cast_shadow = 0
+mesh = SubResource("QuadMesh_smoke")
+direction = Vector3(0, 0, -1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 20.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+damping_min = 5.0
+damping_max = 5.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_curve = SubResource("14")
+color_ramp = SubResource("12")
+
+[node name="side_l" type="Node3D" parent="."]
+
+[node name="lvl1" type="CPUParticles3D" parent="side_l"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+emitting = false
+amount = 10
+lifetime = 0.8
+fixed_fps = 30
+cast_shadow = 0
+local_coords = true
+mesh = SubResource("QuadMesh_smoke")
+emission_shape = 4
+emission_points = PackedVector3Array(0, -0.29, 0)
+particle_flag_disable_z = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = 1.0
+orbit_velocity_max = 1.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.0
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("16")
+color = Color(1, 1, 1, 0.25)
+color_ramp = SubResource("15")
+
+[node name="lvl2" type="CPUParticles3D" parent="side_l"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+emitting = false
+amount = 16
+lifetime = 0.8
+fixed_fps = 30
+cast_shadow = 0
+local_coords = true
+mesh = SubResource("QuadMesh_smoke")
+emission_shape = 4
+emission_points = PackedVector3Array(0, -0.29, 0)
+particle_flag_disable_z = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = 1.0
+orbit_velocity_max = 1.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("16")
+color = Color(1, 1, 1, 0.25)
+color_ramp = SubResource("15")
+
+[node name="lvl3" type="CPUParticles3D" parent="side_l"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+emitting = false
+amount = 24
+lifetime = 0.8
+fixed_fps = 30
+cast_shadow = 0
+local_coords = true
+mesh = SubResource("QuadMesh_smoke")
+emission_shape = 4
+emission_points = PackedVector3Array(0, -0.29, 0)
+particle_flag_disable_z = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = 1.0
+orbit_velocity_max = 1.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("16")
+color = Color(1, 1, 1, 0.25)
+color_ramp = SubResource("15")
+
+[node name="side_r" type="Node3D" parent="."]
+
+[node name="lvl1" type="CPUParticles3D" parent="side_r"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+emitting = false
+amount = 10
+lifetime = 0.8
+fixed_fps = 30
+cast_shadow = 0
+local_coords = true
+mesh = SubResource("QuadMesh_smoke")
+emission_shape = 4
+emission_points = PackedVector3Array(0, -0.29, 0)
+particle_flag_disable_z = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = 1.0
+orbit_velocity_max = 1.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.0
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("16")
+color = Color(1, 1, 1, 0.25)
+color_ramp = SubResource("15")
+
+[node name="lvl2" type="CPUParticles3D" parent="side_r"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+emitting = false
+amount = 16
+lifetime = 0.8
+fixed_fps = 30
+cast_shadow = 0
+local_coords = true
+mesh = SubResource("QuadMesh_smoke")
+emission_shape = 4
+emission_points = PackedVector3Array(0, -0.29, 0)
+particle_flag_disable_z = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = 1.0
+orbit_velocity_max = 1.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("16")
+color = Color(1, 1, 1, 0.25)
+color_ramp = SubResource("15")
+
+[node name="lvl3" type="CPUParticles3D" parent="side_r"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+emitting = false
+amount = 24
+lifetime = 0.8
+fixed_fps = 30
+cast_shadow = 0
+local_coords = true
+mesh = SubResource("QuadMesh_smoke")
+emission_shape = 4
+emission_points = PackedVector3Array(0, -0.29, 0)
+particle_flag_disable_z = true
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+orbit_velocity_min = 1.0
+orbit_velocity_max = 1.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("16")
+color = Color(1, 1, 1, 0.25)
+color_ramp = SubResource("15")

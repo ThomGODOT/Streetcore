@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://wksc5kltlarr"]
+
+[ext_resource type="Script" uid="uid://rrptlg6usf7b" path="res://CUSTOMISE/SHADERS/weather_system.gd" id="1_hkpwg"]
+[ext_resource type="Script" uid="uid://dbdvhjj5mrc74" path="res://CUSTOMISE/SHADERS/sandbox.gd" id="2_6b4ay"]
+
+[sub_resource type="Sky" id="Sky_6b4ay"]
+
+[sub_resource type="Environment" id="Environment_fu2mn"]
+background_mode = 2
+sky = SubResource("Sky_6b4ay")
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.67620003, 0.616, 1)
+tonemap_mode = 3
+glow_enabled = true
+glow_bloom = 0.4
+adjustment_enabled = true
+
+[node name="Lighting" type="WorldEnvironment" unique_id=2003524210]
+environment = SubResource("Environment_fu2mn")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2133838062]
+transform = Transform3D(0.83929646, -0.54196936, -0.04302311, 0.47859594, 0.69897187, 0.5313987, -0.25792977, -0.4665916, 0.8460287, 0, 0, 0)
+light_color = Color(1, 0.95600003, 0.89, 1)
+light_energy = 1.5
+shadow_enabled = true
+directional_shadow_mode = 0
+
+[node name="Weather" type="Node3D" parent="." unique_id=1881668992]
+script = ExtResource("1_hkpwg")
+
+[node name="Effects" type="CanvasLayer" parent="." unique_id=1391860021]
+script = ExtResource("2_6b4ay")

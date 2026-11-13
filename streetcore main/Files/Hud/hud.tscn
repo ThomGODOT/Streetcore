@@ -1,0 +1,459 @@
+[gd_scene format=3 uid="uid://btnxx164nvjfs"]
+
+[ext_resource type="Script" uid="uid://dw1hkvin7rpq5" path="res://Files/Hud/hud.gd" id="1"]
+[ext_resource type="Script" uid="uid://dicju67s87u58" path="res://Files/Hud/tachometer.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://ch88r6i6bwoqu" path="res://MAIN/mobile controls/Buttons/Steer Left.svg" id="3_6i3x4"]
+[ext_resource type="PackedScene" uid="uid://chgida8iqqdvi" path="res://Files/CarRecovery/scenes/ui/RecoveryButton.tscn" id="3_fst1w"]
+[ext_resource type="Script" uid="uid://bfgb5aorw70bp" path="res://MAIN/mobile controls/positioning.gd" id="4_uh3uq"]
+[ext_resource type="Texture2D" uid="uid://bvk0vhjt680k2" path="res://MAIN/mobile controls/Buttons/Steer right.svg" id="5_f3dky"]
+[ext_resource type="Texture2D" uid="uid://4fhy6c2vx7k3" path="res://MAIN/mobile controls/Buttons/Handbrake.svg" id="6_f3dky"]
+[ext_resource type="Texture2D" uid="uid://p6v3ocfilir7" path="res://MAIN/mobile controls/Buttons/Gear up.svg" id="7_1honw"]
+[ext_resource type="Texture2D" uid="uid://dy8lk81ikf1fw" path="res://MAIN/mobile controls/Buttons/gear down.svg" id="8_vkwik"]
+[ext_resource type="Script" uid="uid://b64f27seecuwi" path="res://MAIN/mobile controls/mobile_ctrls.gd" id="8_w0niu"]
+[ext_resource type="Texture2D" uid="uid://dvxirh0rr5jel" path="res://MAIN/mobile controls/Buttons/Gas pedal.svg" id="9_wyh8a"]
+[ext_resource type="Texture2D" uid="uid://h87oum8kmb0r" path="res://MAIN/mobile controls/Buttons/Brake pedal.svg" id="10_fst1w"]
+[ext_resource type="Texture2D" uid="uid://pdk6ph07cp5k" path="res://MAIN/mobile controls/Buttons/Clutch.svg" id="11_y0ulv"]
+[ext_resource type="PackedScene" uid="uid://dom886ql82ar8" path="res://Files/CarPause/scenes/ui/PauseOverlay_Modern.tscn" id="13_wyh8a"]
+[ext_resource type="Script" uid="uid://bcdxxn6nteso1" path="res://Files/Hud/minimap_camera.gd" id="20_minimap"]
+[ext_resource type="Script" uid="uid://nun7mstgnlyu" path="res://Files/Hud/player_marker.gd" id="21_minimap"]
+[ext_resource type="Shader" uid="uid://d34eemq1xf2mm" path="res://Files/Hud/circle_mask.gdshader" id="22_minimap"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.043, 0.067, 0.11, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 0.8)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0.83, 1, 0.3)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(0, 0.83, 1, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.043, 0.067, 0.11, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.83, 1, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0.83, 1, 0.15)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_minimap"]
+bg_color = Color(0.043, 0.067, 0.11, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.83, 1, 0.7)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_right = 80
+corner_radius_bottom_left = 80
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_minimap"]
+shader = ExtResource("22_minimap")
+shader_parameter/edge_softness = 0.01
+shader_parameter/rim_color = Color(0, 0.83, 1, 0.9)
+shader_parameter/rim_width = 0.015
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tyrewear_fill"]
+bg_color = Color(0, 0.83, 1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(140, 190)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(200, 136)
+
+[sub_resource type="RectangleShape2D" id="3"]
+size = Vector2(140, 140)
+
+[sub_resource type="RectangleShape2D" id="4"]
+size = Vector2(140, 180)
+
+[node name="HUD" type="Control" unique_id=267625276]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+race_manager_path = NodePath("mobile_ctrls")
+
+[node name="TopLeftBox" type="VBoxContainer" parent="." unique_id=572023388]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 290.0
+theme_override_constants/separation = 14
+
+[node name="PauseButton" type="Button" parent="TopLeftBox" unique_id=1555206132]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+text = "II"
+
+[node name="PosPanel" type="PanelContainer" parent="TopLeftBox" unique_id=1566562398]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="PosLabel" type="Label" parent="TopLeftBox/PosPanel" unique_id=933528350]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "1/2
+POS"
+horizontal_alignment = 1
+
+[node name="MinimapPanel" type="PanelContainer" parent="TopLeftBox" unique_id=1898144383]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_minimap")
+
+[node name="MinimapDisplay" type="TextureRect" parent="TopLeftBox/MinimapPanel" unique_id=1736020353]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_minimap")
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PlayerMarker" type="Control" parent="TopLeftBox/MinimapPanel" unique_id=1176134812]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("21_minimap")
+
+[node name="TopCenterBox" type="VBoxContainer" parent="." unique_id=21293823]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -252.0
+offset_top = 16.0
+offset_right = 28.0
+offset_bottom = 136.0
+grow_horizontal = 2
+theme_override_constants/separation = 6
+
+[node name="TimerPanel" type="PanelContainer" parent="TopCenterBox" unique_id=1964132983]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="TimerLabel" type="Label" parent="TopCenterBox/TimerPanel" unique_id=1634992169]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "00:00.00"
+horizontal_alignment = 1
+
+[node name="alighnet" type="HBoxContainer" parent="TopCenterBox" unique_id=193489129]
+layout_mode = 2
+
+[node name="LapLabel" type="Label" parent="TopCenterBox/alighnet" unique_id=1552582418]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "LAP 0 / 2"
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="TopCenterBox/alighnet" unique_id=806671078]
+layout_mode = 2
+
+[node name="BestLapLabel" type="Label" parent="TopCenterBox/alighnet" unique_id=913222643]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "BEST LAP: --:--"
+horizontal_alignment = 1
+
+[node name="TopRightBox" type="HBoxContainer" parent="." unique_id=1437308696]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 160.0
+grow_horizontal = 0
+theme_override_constants/separation = 16
+
+[node name="SpeedPanel" type="PanelContainer" parent="TopRightBox" unique_id=1444675051]
+custom_minimum_size = Vector2(110, 90)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="SpeedVBox" type="VBoxContainer" parent="TopRightBox/SpeedPanel" unique_id=1020891557]
+layout_mode = 2
+alignment = 1
+
+[node name="SpeedLabel" type="Label" parent="TopRightBox/SpeedPanel/SpeedVBox" unique_id=1831167658]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 1
+
+[node name="SpeedUnitLabel" type="Label" parent="TopRightBox/SpeedPanel/SpeedVBox" unique_id=1546612622]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_font_sizes/font_size = 12
+text = "KM/H"
+horizontal_alignment = 1
+
+[node name="Tachometer" type="Control" parent="TopRightBox" unique_id=2040482275]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+script = ExtResource("2")
+
+[node name="RightSideButtons" type="VBoxContainer" parent="." unique_id=1690862649]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -90.0
+offset_top = 190.0
+offset_right = -20.0
+offset_bottom = 290.0
+grow_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="PhotoButton" type="Button" parent="RightSideButtons" unique_id=1730051207]
+custom_minimum_size = Vector2(70, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+text = "PHOTO"
+
+[node name="RecoveryButton" parent="RightSideButtons" unique_id=1101366351 instance=ExtResource("3_fst1w")]
+layout_mode = 2
+
+[node name="StatusStrip" type="HBoxContainer" parent="." unique_id=8841027]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 328.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="AssistPanel" type="PanelContainer" parent="StatusStrip" unique_id=1730051208]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="AssistIndicatorsBox" type="HBoxContainer" parent="StatusStrip/AssistPanel" unique_id=8841028]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+
+[node name="AbsLabel" type="Label" parent="StatusStrip/AssistPanel/AssistIndicatorsBox" unique_id=8841029]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "ABS"
+
+[node name="TcsLabel" type="Label" parent="StatusStrip/AssistPanel/AssistIndicatorsBox" unique_id=8841030]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "TCS"
+
+[node name="EscLabel" type="Label" parent="StatusStrip/AssistPanel/AssistIndicatorsBox" unique_id=8841031]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "ESC"
+
+[node name="TyreWearPanel" type="PanelContainer" parent="StatusStrip" unique_id=8841032]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="TyreWearVBox" type="VBoxContainer" parent="StatusStrip/TyreWearPanel" unique_id=8841033]
+layout_mode = 2
+
+[node name="TyreWearBar" type="ProgressBar" parent="StatusStrip/TyreWearPanel/TyreWearVBox" unique_id=8841034]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_panel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tyrewear_fill")
+value = 100.0
+show_percentage = false
+
+[node name="TyreWearLabel" type="Label" parent="StatusStrip/TyreWearPanel/TyreWearVBox" unique_id=8841035]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "TYRES"
+horizontal_alignment = 1
+
+[node name="BottomCenterBox" type="VBoxContainer" parent="." unique_id=6733368]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -70.0
+offset_right = 160.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="NitroBar" type="ProgressBar" parent="BottomCenterBox" unique_id=1924715295]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_panel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_button_pressed")
+value = 100.0
+show_percentage = false
+
+[node name="NitroLabel" type="Label" parent="BottomCenterBox" unique_id=1950188271]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "NITRO"
+horizontal_alignment = 1
+
+[node name="mobile_ctrls" type="Node2D" parent="." unique_id=2071798773]
+script = ExtResource("8_w0niu")
+
+[node name="gas" type="TouchScreenButton" parent="mobile_ctrls" unique_id=1310535202]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(908, 423.00003)
+scale = Vector2(0.75, 0.614)
+texture_normal = ExtResource("9_wyh8a")
+shape = SubResource("1")
+action = "kb_accelerate"
+script = ExtResource("4_uh3uq")
+
+[node name="brake" type="TouchScreenButton" parent="mobile_ctrls" unique_id=935446004]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(768, 467)
+scale = Vector2(0.6, 0.697)
+texture_normal = ExtResource("10_fst1w")
+shape = SubResource("2")
+action = "kb_decelerate"
+script = ExtResource("4_uh3uq")
+
+[node name="clutch" type="TouchScreenButton" parent="mobile_ctrls" unique_id=1571566080]
+visible = false
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(840, 310)
+scale = Vector2(0.6, 0.6)
+texture_normal = ExtResource("11_y0ulv")
+shape = SubResource("3")
+action = "kb_clutch"
+script = ExtResource("4_uh3uq")
+
+[node name="left" type="TouchScreenButton" parent="mobile_ctrls" unique_id=648989722]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(20, 467.00003)
+scale = Vector2(0.7, 0.744)
+texture_normal = ExtResource("3_6i3x4")
+shape = SubResource("3")
+action = "kb_steer_left"
+script = ExtResource("4_uh3uq")
+
+[node name="handbrake" type="TouchScreenButton" parent="mobile_ctrls" unique_id=1416558055]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(804, 343)
+scale = Vector2(0.6, 0.6)
+texture_normal = ExtResource("6_f3dky")
+shape = SubResource("4")
+action = "kb_handbrake"
+script = ExtResource("4_uh3uq")
+
+[node name="shiftup" type="TouchScreenButton" parent="mobile_ctrls" unique_id=1420483635]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(46, 295)
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("7_1honw")
+shape = SubResource("3")
+action = "kb_shiftup"
+script = ExtResource("4_uh3uq")
+
+[node name="shiftdown" type="TouchScreenButton" parent="mobile_ctrls" unique_id=31916370]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(24, 363)
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("8_vkwik")
+shape = SubResource("3")
+action = "kb_shiftdown"
+script = ExtResource("4_uh3uq")
+
+[node name="right" type="TouchScreenButton" parent="mobile_ctrls" unique_id=86540259]
+modulate = Color(1, 1, 1, 0.5)
+position = Vector2(135, 446.99997)
+scale = Vector2(0.7, 0.744)
+texture_normal = ExtResource("5_f3dky")
+shape = SubResource("3")
+action = "kb_steer_right"
+script = ExtResource("4_uh3uq")
+
+[node name="PauseOverlay" parent="." unique_id=1121963912 instance=ExtResource("13_wyh8a")]
+layout_mode = 1
+
+[node name="MinimapViewport" type="SubViewport" parent="." unique_id=581013877]
+unique_name_in_owner = true
+transparent_bg = true
+size = Vector2i(300, 300)
+render_target_update_mode = 4
+
+[node name="MinimapCamera" type="Camera3D" parent="MinimapViewport" unique_id=357013353]
+script = ExtResource("20_minimap")
+
+[editable path="PauseOverlay"]

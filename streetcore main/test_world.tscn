@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://b5168x1nmftyk"]
+
+[ext_resource type="Script" uid="uid://csisso51wtyx8" path="res://Files/CarPause/scripts/race_manager.gd" id="1_blr6d"]
+[ext_resource type="Script" uid="uid://ettlicngswve" path="res://ASSETS/camera_cycler.gd" id="1_ivea3"]
+[ext_resource type="Script" uid="uid://6g2544geaxrw" path="res://CUSTOMISE/Main_camera_ma.gd" id="2_f2a6c"]
+[ext_resource type="PackedScene" uid="uid://btnxx164nvjfs" path="res://Files/Hud/hud.tscn" id="4_07e4k"]
+[ext_resource type="Script" uid="uid://bcdxxn6nteso1" path="res://Files/Hud/minimap_camera.gd" id="5_4r1q4"]
+[ext_resource type="PackedScene" path="res://Files/CarRace/scenes/checkpoints/Checkpoint.tscn" id="11_8wsjh"]
+[ext_resource type="PackedScene" uid="uid://cpf846ov3esx7" path="res://Files/CarCountdown/scenes/ui/CountdownOverlay.tscn" id="12_42nsl"]
+[ext_resource type="PackedScene" uid="uid://bnlh1avq2ktmu" path="res://ASSETS/Free camera.tscn" id="13_8oxbk"]
+[ext_resource type="Script" uid="uid://ch4h25hqpn2mu" path="res://Files/CarOwnership/scripts/car_spawner.gd" id="14_v0shv"]
+[ext_resource type="Script" uid="uid://0mbr8n2u2c7p" path="res://Files/CarRecovery/scripts/car_recovery.gd" id="15_cq0v4"]
+[ext_resource type="Script" uid="uid://dd8x6lkf6ld8n" path="res://addons/bungee/engine_audio_zone.gd" id="16_kfu6g"]
+[ext_resource type="PackedScene" uid="uid://cdjld0hr1p125" path="res://Ai Cars/Nav_bmw.tscn" id="18_blr6d"]
+[ext_resource type="Script" uid="uid://g6abc5of426" path="res://CUSTOMISE/photo_mode.gd" id="18_f2a6c"]
+[ext_resource type="Theme" uid="uid://bsb662oxarpxw" path="res://Files/Themes/mobile_theme.tres" id="19_07e4k"]
+[ext_resource type="PackedScene" uid="uid://bvjfqm57p7adn" path="res://ASSETS/maps/Test ground/test_arena_advanced.tscn" id="20_4r1q4"]
+[ext_resource type="PackedScene" uid="uid://wksc5kltlarr" path="res://CUSTOMISE/lighting.tscn" id="21_ofhn6"]
+
+[sub_resource type="Curve3D" id="Curve3D_bc84e"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 94.17818, 0, 0, 0, 0, 0, 0, 33.54734, 0, 121.703, 0, 0, 0, 0, 0, 0, 150, 0, 150, 0, 0, 0, 0, 0, 0, 161.829, 0, -54.10945, 0, 0, 0, 0, 0, 0, 20, 0, -60.890125),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7b7a"]
+size = Vector3(14.68, 5, 150)
+
+[node name="Spatial" type="Node3D" unique_id=1852574525 node_paths=PackedStringArray("enviro", "camer")]
+script = ExtResource("1_blr6d")
+checkpoints_parent = NodePath("checkpoint Manager")
+total_laps = 1
+track_id = "Test Tack"
+hud_path = NodePath("HUD")
+minimap_camera_path = NodePath("HUD/TopLeftBox/MinimapPanel/Camera3D")
+minimap_marker_path = NodePath("HUD/TopLeftBox/MinimapPanel/PlayerMarker")
+enviro = NodePath("Lighting")
+camer = NodePath("cam/duck/Camera")
+
+[node name="cam" type="Marker3D" parent="." unique_id=802338714]
+transform = Transform3D(-0.6594456, -0.0013400639, -0.751751, 0, 0.99999774, -0.0017825874, 0.7517526, -0.0011755186, -0.65944415, 8.52075, 0, -5.2304335)
+script = ExtResource("2_f2a6c")
+mobile_controls = NodePath("../HUD/mobile_ctrls")
+
+[node name="duck" type="Marker3D" parent="cam" unique_id=1099854944]
+
+[node name="Camera" type="Camera3D" parent="cam/duck" unique_id=178500306]
+transform = Transform3D(0.9945218, 0.009110262, -0.104130745, 0, 0.99619544, 0.08715577, 0.10452845, -0.08667835, 0.99073786, 0, 1.6000004, 1.9073486e-06)
+current = true
+fov = 70.0
+
+[node name="cam modes" type="Node" parent="." unique_id=9105017]
+script = ExtResource("1_ivea3")
+cameras = Array[NodePath]([NodePath("../cam/duck/Camera")])
+change_cam_key = "change_cam"
+
+[node name="HUD" parent="." unique_id=267625276 instance=ExtResource("4_07e4k")]
+race_manager_path = NodePath("..")
+
+[node name="Camera3D" type="Camera3D" parent="HUD/TopLeftBox/MinimapPanel" parent_id_path=PackedInt32Array(267625276, 1898144383) index="2" unique_id=2129092234]
+script = ExtResource("5_4r1q4")
+
+[node name="TopCenterBox" parent="HUD" index="1" unique_id=21293823]
+visible = false
+
+[node name="RecoveryButton" parent="HUD/RightSideButtons" parent_id_path=PackedInt32Array(267625276, 1690862649) index="1" unique_id=1101366351]
+car_recovery_path = NodePath("../../../CarRecovery")
+
+[node name="checkpoint Manager" type="Node" parent="." unique_id=1509844260]
+
+[node name="Checkpoint" parent="checkpoint Manager" unique_id=436454689 instance=ExtResource("11_8wsjh")]
+transform = Transform3D(-0.78786993, 0, -0.61584157, 0, 1, 0, 0.61584157, 0, -0.78786993, -300.47418, 2.2111511, -95.2725)
+
+[node name="CollisionShape3D" parent="checkpoint Manager/Checkpoint" index="0"]
+transform = Transform3D(0.6180798, 0, 0.7861155, 0, 1, 0, -0.7861155, 0, 0.6180798, 0, 0, 0)
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Checkpoint2" parent="checkpoint Manager" unique_id=498825186 instance=ExtResource("11_8wsjh")]
+transform = Transform3D(-0.15722606, 0, -0.98756266, 0, 1, 0, 0.98756266, 0, -0.15722606, -265.6822, 2.0839148, -107.10321)
+
+[node name="CollisionShape3D" parent="checkpoint Manager/Checkpoint2" index="0"]
+transform = Transform3D(0.6180798, 0, 0.7861155, 0, 1, 0, -0.7861155, 0, 0.6180798, 0, 0.029481888, 0)
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Checkpoint3" parent="checkpoint Manager" unique_id=355630204 instance=ExtResource("11_8wsjh")]
+transform = Transform3D(0.9540508, 0, -0.29964456, 0, 1, 0, 0.29964456, 0, 0.9540508, -245.03586, 2.0839148, -160.16628)
+
+[node name="CollisionShape3D" parent="checkpoint Manager/Checkpoint3" index="0"]
+transform = Transform3D(0.6180798, 0, 0.7861155, 0, 1, 0, -0.7861155, 0, 0.6180798, 0, 0.029481888, 0)
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Checkpoint7" parent="checkpoint Manager" unique_id=611841980 instance=ExtResource("11_8wsjh")]
+transform = Transform3D(0.9993225, 0, -0.03680131, 0, 1, 0, 0.03680131, 0, 0.9993225, -230.89261, 2.0839148, -149.54688)
+
+[node name="CollisionShape3D" parent="checkpoint Manager/Checkpoint7" index="0"]
+transform = Transform3D(0.6180798, 0, 0.7861155, 0, 1, 0, -0.7861155, 0, 0.6180798, 0, 0.029481888, 0)
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Checkpoint8" parent="checkpoint Manager" unique_id=702937475 instance=ExtResource("11_8wsjh")]
+transform = Transform3D(0.9993225, 0, -0.03680131, 0, 1, 0, 0.03680131, 0, 0.9993225, -221.48767, 2.0839148, -140.88222)
+
+[node name="CollisionShape3D" parent="checkpoint Manager/Checkpoint8" index="0"]
+transform = Transform3D(0.6180798, 0, 0.7861155, 0, 1, 0, -0.7861155, 0, 0.6180798, 0, 0.029481888, 0)
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Checkpoint4" parent="checkpoint Manager" unique_id=1127153570 instance=ExtResource("11_8wsjh")]
+transform = Transform3D(0.06251931, 0, 0.9980435, 0, 1, 0, -0.9980435, 0, 0.06251931, -329.05753, 2.0839148, -196.63297)
+
+[node name="CollisionShape3D" parent="checkpoint Manager/Checkpoint4" index="0"]
+transform = Transform3D(0.6180798, 0, 0.7861155, 0, 1, 0, -0.7861155, 0, 0.6180798, 0, 0.029481888, 0)
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Checkpoint5" parent="checkpoint Manager" unique_id=322645319 instance=ExtResource("11_8wsjh")]
+transform = Transform3D(-0.33672696, 0, 0.9416021, 0, 1, 0, -0.9416021, 0, -0.33672696, -350.19003, 2.0839148, -177.00067)
+
+[node name="CollisionShape3D" parent="checkpoint Manager/Checkpoint5" index="0"]
+transform = Transform3D(0.6180798, 0, 0.7861155, 0, 1, 0, -0.7861155, 0, 0.6180798, 0, 0.029481888, 0)
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Checkpoint6" parent="checkpoint Manager" unique_id=1177522636 instance=ExtResource("11_8wsjh")]
+transform = Transform3D(-0.5850096, 0, 0.81102616, 0, 1, 0, -0.81102616, 0, -0.5850096, -354.96606, 2.0839148, -141.48032)
+is_finish_line = true
+
+[node name="CollisionShape3D" parent="checkpoint Manager/Checkpoint6" index="0"]
+transform = Transform3D(0.6180798, 0, 0.7861155, 0, 1, 0, -0.7861155, 0, 0.6180798, 0, 0.029481888, 0)
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="CountdownOverlay" parent="." unique_id=1568379240 node_paths=PackedStringArray("fps_lab") instance=ExtResource("12_42nsl")]
+visible = false
+car_path = NodePath("car")
+counts = Array[String]([])
+fps_lab = NodePath("../Label")
+
+[node name="Free cam" parent="." unique_id=222481282 instance=ExtResource("13_8oxbk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8502026, 4.350979, -7.0832653)
+
+[node name="Label" type="Label" parent="." unique_id=299093107]
+offset_left = 169.0
+offset_top = 46.0
+offset_right = 209.0
+offset_bottom = 69.0
+text = "fps"
+
+[node name="CarSpawner" type="Marker3D" parent="." unique_id=470131621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.719004, 0.8357334, 0)
+script = ExtResource("14_v0shv")
+camera_rig_path = NodePath("../cam")
+countdown_overlay_path = NodePath("../CountdownOverlay")
+recovery_path = NodePath("../CarRecovery")
+hud_path = NodePath("../HUD")
+
+[node name="CarRecovery" type="Node" parent="." unique_id=1603867828]
+script = ExtResource("15_cq0v4")
+race_manager_path = NodePath("..")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=933210923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.634857)
+curve = SubResource("Curve3D_bc84e")
+debug_custom_color = Color(1, 0, 0, 1)
+
+[node name="Path3D2" type="Path3D" parent="." unique_id=757192980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.438444, 0, 9.634857)
+curve = SubResource("Curve3D_bc84e")
+debug_custom_color = Color(1, 0, 0, 1)
+
+[node name="Nav Bmw" parent="." unique_id=1537344187 instance=ExtResource("18_blr6d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.823257, 0.7687645, -7.073465)
+base_engine_force = 100.0
+enable_hunt_mode = true
+
+[node name="photomode" type="CanvasLayer" parent="." unique_id=286312135 node_paths=PackedStringArray("free_camera", "hide_on_enter")]
+script = ExtResource("18_f2a6c")
+free_camera = NodePath("../Free cam")
+hide_on_enter = [NodePath("../HUD"), null, NodePath("../Label")]
+ui_theme = ExtResource("19_07e4k")
+save_folder = "/storage/emulated/0/Documents/GODOT 4/g4-svd-main/g4-svd-main/Photos/"
+
+[node name="Lighting" parent="." unique_id=2003524210 instance=ExtResource("21_ofhn6")]
+
+[node name="TestArenaAdvanced" parent="." unique_id=1892783267 instance=ExtResource("20_4r1q4")]
+
+[node name="Tunnel area" type="Area3D" parent="." unique_id=1555388530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -383.6458, 0, 74.313225)
+script = ExtResource("16_kfu6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tunnel area" unique_id=969741909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7447815, 2.6247425, 25.706436)
+shape = SubResource("BoxShape3D_g7b7a")
+
+[connection signal="pressed" from="HUD/RightSideButtons/PhotoButton" to="photomode" method="toggle"]
+
+[editable path="HUD"]
+[editable path="HUD/PauseOverlay"]
+[editable path="checkpoint Manager/Checkpoint"]
+[editable path="checkpoint Manager/Checkpoint2"]
+[editable path="checkpoint Manager/Checkpoint3"]
+[editable path="checkpoint Manager/Checkpoint7"]
+[editable path="checkpoint Manager/Checkpoint8"]
+[editable path="checkpoint Manager/Checkpoint4"]
+[editable path="checkpoint Manager/Checkpoint5"]
+[editable path="checkpoint Manager/Checkpoint6"]

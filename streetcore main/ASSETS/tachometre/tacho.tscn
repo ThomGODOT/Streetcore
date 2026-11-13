@@ -1,0 +1,253 @@
+[gd_scene format=3 uid="uid://dydwkcenk4u5i"]
+
+[ext_resource type="FontFile" uid="uid://c4lpmpgb7a84l" path="res://ASSETS/fonts/DroidSans.ttf" id="1"]
+[ext_resource type="Texture2D" uid="uid://cupd81e06uqc7" path="res://ASSETS/tachometre/rpm_background.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cmxqe308ylcsy" path="res://ASSETS/tachometre/rpm_needle.png" id="3"]
+[ext_resource type="Script" uid="uid://buap25mqgv4ap" path="res://ASSETS/tachometre/tacho.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://pgc0l6efn3cl" path="res://ASSETS/tachometre/boost_needle.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bwqwcjcvye6dy" path="res://ASSETS/tachometre/boost_background.png" id="6"]
+[ext_resource type="FontFile" uid="uid://coo57ajmhqv4x" path="res://ASSETS/fonts/DroidSans-Bold.ttf" id="7"]
+
+[sub_resource type="FontFile" id="5"]
+fallbacks = Array[Font]([ExtResource("1"), ExtResource("1")])
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="6"]
+blend_mode = 1
+
+[sub_resource type="FontFile" id="4"]
+fallbacks = Array[Font]([ExtResource("7"), ExtResource("7")])
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[node name="tacho" type="Control" unique_id=2141969575]
+layout_mode = 3
+anchor_left = 0.375
+anchor_top = 0.286667
+anchor_right = 0.625
+anchor_bottom = 0.713333
+scale = Vector2(0.8, 0.8)
+script = ExtResource("4")
+
+[node name="turbo" type="TextureRect" parent="." unique_id=612439515]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -77.0
+offset_top = -151.99983
+offset_right = 51.0
+offset_bottom = -23.999832
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6")
+expand_mode = 1
+
+[node name="tetx" type="Label" parent="turbo" unique_id=394929125]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -14.0
+offset_right = -50.0
+offset_bottom = 1.00002
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("5")
+text = "0"
+
+[node name="maxpsi" type="Label" parent="turbo" unique_id=1994856744]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 45.0
+offset_top = -13.0
+offset_right = 57.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("5")
+text = "88"
+horizontal_alignment = 2
+
+[node name="unit" type="Label" parent="turbo" unique_id=504171334]
+layout_mode = 0
+anchor_left = 0.49166
+anchor_top = 0.156626
+anchor_right = 0.49166
+anchor_bottom = 0.156626
+offset_left = -10.3995
+offset_top = -8.0481
+offset_right = 11.6005
+offset_bottom = 6.9519
+theme_override_fonts/font = SubResource("5")
+text = "psi"
+horizontal_alignment = 1
+
+[node name="needle" type="TextureRect" parent="turbo" unique_id=494286551]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(64, 64)
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="tacho" type="TextureRect" parent="." unique_id=1701438968]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -255.99962
+offset_bottom = 0.00038146973
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="needle" type="TextureRect" parent="tacho" unique_id=2005882666]
+modulate = Color(1, 0, 0, 1)
+material = SubResource("6")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 128)
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="needle_wheel" type="TextureRect" parent="tacho" unique_id=1440299552]
+modulate = Color(0, 1, 0, 1)
+material = SubResource("6")
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+pivot_offset = Vector2(128, 128)
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="needle_speed" type="TextureRect" parent="tacho" unique_id=976865988]
+modulate = Color(0, 0, 1, 1)
+material = SubResource("6")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(128, 128)
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="major" type="ColorRect" parent="tacho" unique_id=1537573990]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -118.0
+offset_right = 1.0
+offset_bottom = -106.0
+scale = Vector2(1, 1.02354)
+pivot_offset = Vector2(0, 117.632)
+
+[node name="tetx" type="Label" parent="tacho/major" unique_id=262992158]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = 6.0
+offset_right = 5.0
+offset_bottom = 26.0
+pivot_offset = Vector2(4, 10)
+theme_override_fonts/font = SubResource("4")
+text = "8"
+
+[node name="minor" type="ColorRect" parent="tacho" unique_id=321111485]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -118.0
+offset_right = 1.0
+offset_bottom = -112.0
+pivot_offset = Vector2(0, 117.632)

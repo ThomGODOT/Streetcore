@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bg3o1u5r81wfs"]
+
+[ext_resource type="Script" uid="uid://s2tirhbvekhb" path="res://MAIN/misc/tyre marks/trail_sm.gd" id="2"]
+
+[sub_resource type="Shader" id="Shader_skid"]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_never, cull_disabled, unshaded;
+
+uniform vec3 mark_color : source_color = vec3(0.0);
+uniform float now = 0.0;
+
+varying float v_fade;
+
+void vertex() {
+	// UV.x = birth time (s), UV.y = lifetime (s), written by trail_sm.gd
+	v_fade = clamp(1.0 - (now - UV.x) / max(UV.y, 0.001), 0.0, 1.0);
+}
+
+void fragment() {
+	ALBEDO = mark_color;
+	ALPHA = COLOR.a * v_fade;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_skid"]
+shader = SubResource("Shader_skid")
+shader_parameter/mark_color = Color(0, 0, 0, 1)
+shader_parameter/now = 0.0
+
+[node name="tyremark" type="Node3D"]
+script = ExtResource("2")
+
+[node name="trail" type="MeshInstance3D" parent="."]
+top_level = true
+material_override = SubResource("ShaderMaterial_skid")
+cast_shadow = 0

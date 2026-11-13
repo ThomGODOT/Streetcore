@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://chgida8iqqdvi"]
+
+[ext_resource type="Script" uid="uid://nyh5a8clfth1" path="res://Files/CarRecovery/scripts/recovery_button.gd" id="1"]
+[ext_resource type="Theme" path="res://Files/Themes/mobile_theme.tres" id="2"]
+
+[node name="RecoveryButton" type="Button" unique_id=1101366351]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -96.0
+offset_top = 120.0
+offset_right = -32.0
+offset_bottom = 176.0
+theme = ExtResource("2")
+theme_override_font_sizes/font_size = 24
+text = "↻"
+script = ExtResource("1")

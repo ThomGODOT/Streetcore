@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bnamxavkj3ryf"]
+
+[ext_resource type="Script" uid="uid://53883qx6su6x" path="res://Files/CarRace/scripts/race_hud.gd" id="1"]
+[ext_resource type="Theme" uid="uid://bsb662oxarpxw" path="res://Files/Themes/mobile_theme.tres" id="2"]
+
+[node name="RaceHUD" type="Control" unique_id=589699513]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="TopLeft" type="VBoxContainer" parent="." unique_id=963786341]
+layout_mode = 1
+offset_left = 745.0
+offset_top = 16.0
+offset_right = 904.0
+offset_bottom = 124.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TimerLabel" type="Label" parent="TopLeft" unique_id=1186236207]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "00:00.00"
+
+[node name="LapLabel" type="Label" parent="TopLeft" unique_id=928775582]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Lap 0 / 3"
+
+[node name="BestLapLabel" type="Label" parent="TopLeft" unique_id=1643467070]
+unique_name_in_owner = true
+modulate = Color(1, 0.31, 0.26, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Best Lap: --:--"

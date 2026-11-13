@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dom886ql82ar8"]
+
+[ext_resource type="Script" uid="uid://dnc72c41631v1" path="res://Files/CarPause/scripts/pause_overlay.gd" id="1"]
+[ext_resource type="Theme" uid="uid://bsb662oxarpxw" path="res://Files/Themes/mobile_theme.tres" id="2"]
+[ext_resource type="PackedScene" uid="uid://bpui1pykuasds" path="res://Files/CarGameUI/scenes/ui/SettingsMenu.tscn" id="3"]
+
+[node name="PauseOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="SettingsPanel" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

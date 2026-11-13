@@ -1,0 +1,15 @@
+<svg width="160" height="140" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="brakeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#333333" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#111111" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+  <!-- Pedal Body -->
+  <rect x="10" y="10" width="140" height="120" rx="20" fill="url(#brakeGrad)" stroke="#FF3333" stroke-width="4"/>
+  <!-- Square to indicate stop -->
+  <rect x="65" y="30" width="30" height="30" rx="4" fill="#ffffff" />
+  <!-- Grip lines -->
+  <rect x="30" y="80" width="100" height="12" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+  <rect x="30" y="105" width="100" height="12" rx="4" fill="#ffffff" fill-opacity="0.9"/>
+</svg>
